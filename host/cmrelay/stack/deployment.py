@@ -80,6 +80,7 @@ class Deployment:
             "postfix": (self.bin("postfix", "postfix"), postfix_args),
             "postconf": (self.bin("postfix", "postconf"), postfix_args),
             "postmap": (self.bin("postfix", "postmap"), postfix_args),
+            "postqueue": (self.bin("postfix", "postqueue"), postfix_args),
             "nginx": (self.bin("nginx"), nginx_args),
         }
         for name, (target, args) in wrapped.items():
