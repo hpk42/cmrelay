@@ -76,7 +76,7 @@ def ini(tmp_path):
 # A stand-in for the manifest installer/nix/closure.nix generates:
 # each package and its executables, relative to its store path.
 PACKAGES = """
-postfix        bin/postfix bin/postconf bin/postmap
+postfix        bin/postfix bin/postconf bin/postmap bin/postqueue
 dovecot        sbin/dovecot bin/doveconf bin/doveadm
 nginx          bin/nginx
 unbound        bin/unbound bin/unbound-anchor

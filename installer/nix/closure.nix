@@ -47,6 +47,7 @@ let
       postfix = "${postfix}/bin/postfix";
       postconf = "${postfix}/bin/postconf";
       postmap = "${postfix}/bin/postmap";
+      postqueue = "${postfix}/bin/postqueue";
     };
 
     dovecot = package dovecot {
