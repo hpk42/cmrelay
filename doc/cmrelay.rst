@@ -8,7 +8,7 @@ This page shows the help of each command as ``cmrelay COMMAND --help`` prints it
 .. code-block:: console
 
    $ cmrelay --help
-   usage: cmrelay [-h] COMMAND ...
+   usage: cmrelay [-h] [--version] COMMAND ...
 
    Install and maintain a chatmail relay.
 
@@ -23,6 +23,7 @@ This page shows the help of each command as ``cmrelay COMMAND --help`` prints it
 
    options:
      -h, --help   show this help message and exit
+     --version    print the versions and exit
 
    The manual is at https://cmrelay.readthedocs.io/
 

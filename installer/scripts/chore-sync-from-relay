@@ -15,6 +15,7 @@ import argparse
 import ast
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -98,7 +99,7 @@ def literal(node, names: dict):
     raise ValueError(f"line {node.lineno}: {ast.unparse(node)}")
 
 
-def write_pins(relay: Path, commit: str, out: Path) -> None:
+def write_pins(relay: Path, commit: str, version: str, out: Path) -> None:
     """pins.py is read, not run: only plain assignments of literals are accepted."""
     source = relay / "cmdeploy/src/cmdeploy/pins.py"
     namespace = {}
@@ -117,7 +118,7 @@ def write_pins(relay: Path, commit: str, out: Path) -> None:
     missing = [name for name in PINNED if name not in pins]
     if missing:
         sys.exit(f"{source} does not define {', '.join(missing)}")
-    pins["RELAY_COMMIT"] = commit
+    pins["RELAY_COMMIT"], pins["RELAY_VERSION"] = commit, version
     text = json.dumps(pins, indent=2, sort_keys=True) + "\n"
     (out / "stack/pins.json").write_text(text)
 
@@ -156,14 +157,17 @@ def main() -> int:
         git("clone", "--quiet", "--no-checkout", args.source, str(relay))
         git("checkout", "--quiet", args.commit, cwd=relay)
         commit = git("rev-parse", "HEAD", cwd=relay).strip()
+        version = git("describe", "--tags", "--always", cwd=relay).strip()
+        if m := re.fullmatch(r"(.+)-(\d+)-g([0-9a-f]+)", version):
+            version = f"{m[1]}+{m[2]} ({m[3]})"
         copy_vendor(relay, out)
         shutil.copytree(relay / "chatmaild", chatmaild)
-        write_pins(relay, commit, out)
+        write_pins(relay, commit, version, out)
         stale = stale_docs(relay)
         shutil.rmtree(CHATMAILD, ignore_errors=True)
         shutil.copytree(chatmaild, CHATMAILD)
         shutil.copytree(out, CMRELAY, dirs_exist_ok=True)
-    print(f"synced to chatmail/relay {commit[:12]}; review with git diff")
+    print(f"synced to chatmail/relay {version} ({commit[:12]}); review with git diff")
     if stale:
         print("upstream changed these copied pages; revisit, then update doc/COPIED:")
         github = "//github.com/", "//raw.githubusercontent.com/"

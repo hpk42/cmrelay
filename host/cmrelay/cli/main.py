@@ -37,6 +37,9 @@ def build_parser():
         description="Install and maintain a chatmail relay.",
         epilog="The manual is at https://cmrelay.readthedocs.io/",
     )
+    parser.add_argument(
+        "--version", action="store_true", help="print the versions and exit"
+    )
     sub = parser.add_subparsers(dest="verb", metavar="COMMAND")
     verb = sub.add_parser
 
@@ -160,12 +163,16 @@ def main(argv=None):
     os.umask(0o022)
     parser = build_parser()
     args = parser.parse_args(sys.argv[1:] if argv is None else argv)
-    if not args.verb:
+    if not (args.verb or args.version):
         parser.print_help()
         return 2
     out = Out(verbose=getattr(args, "verbose", False))
     try:
         bundle = Bundle.discover()
+        if args.version:
+            version = bundle.manifest["version"]
+            out.print(f"cmrelay {version}, chatmail/relay {bundle.relay_version}")
+            return 0
         # dns and status read the DKIM key, the certificates and acmetool's account too
         if os.geteuid() != 0:
             raise CmrelayError("cmrelay must run as root")

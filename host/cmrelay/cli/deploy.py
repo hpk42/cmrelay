@@ -30,12 +30,12 @@ def deploy_verb(args, bundle, out) -> int:
     disable_mail = args.disable_mail
     checks_dns = not (args.skip_dns_check or config.ipv4_relay)
 
-    mode, commit = config.tls_cert_mode, bundle.relay_commit[:10]
+    mode, relay = config.tls_cert_mode, bundle.relay_version
     out.section("Relay")
     out.print(f"  Host        {where.description}")
     out.print(f"  Domain      {domain}  ({mode}, {config.mailboxes_dir})")
     out.print(
-        f"  Version     cmrelay {bundle.manifest['version']}, chatmail/relay {commit}"
+        f"  Version     cmrelay {bundle.manifest['version']}, chatmail/relay {relay}"
     )
 
     out.section("Prechecks")

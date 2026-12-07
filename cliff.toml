@@ -72,6 +72,10 @@ body = """
 """
 # remove the leading and trailing whitespace from the template
 trim = true
+# name the chatmail/relay version a release carries in its heading
+postprocessors = [
+    { pattern = '(?m)^## \[[0-9]', replace_command = """sed "/^## \\[[0-9]/s|\\$|, chatmail/relay $(sed -n 's/.*"RELAY_VERSION": *"\\(.*\\)".*/\\1/p' host/cmrelay/stack/pins.json)|" """ },
+]
 footer = """
 {% for release in releases -%}
     {% if release.version -%}
