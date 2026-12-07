@@ -16,7 +16,8 @@ def status_verb(args, bundle, out) -> int:
 
     row("cmrelay", bundle.manifest["version"])
     row("config", paths.INI)
-    row("chatmail/relay", bundle.relay_commit)
+    row("chatmail/relay", bundle.relay_version)
+    row("relay commit", bundle.relay_commit)
     row("release key", signature.fingerprint(bundle.public_key.read_bytes()))
     row("closure", bundle.closure)
     if not paths.INI.is_file():

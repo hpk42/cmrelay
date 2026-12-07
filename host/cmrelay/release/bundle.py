@@ -94,6 +94,11 @@ class Bundle:
         return self.pins["RELAY_COMMIT"]
 
     @property
+    def relay_version(self) -> str:
+        """A relay tag, or one plus the commits since, like 1.13.0+28 (824b5ec4)."""
+        return self.pins["RELAY_VERSION"]
+
+    @property
     def package(self) -> Path:
         """The cmrelay package, with the templates, units and pages it reads."""
         return self.root / "cmrelay"
