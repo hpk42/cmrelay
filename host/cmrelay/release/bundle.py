@@ -95,8 +95,8 @@ class Bundle:
 
     @property
     def relay_version(self) -> str:
-        """A relay tag, or one plus the commits since, like 1.13.0+28 (824b5ec4)."""
-        return self.pins["RELAY_VERSION"]
+        """Like 1.13.0-28-g824b5ec4; the pins before 0.6.1 name only the commit."""
+        return self.pins.get("RELAY_VERSION", self.relay_commit[:12])
 
     @property
     def package(self) -> Path:

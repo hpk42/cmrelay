@@ -15,7 +15,6 @@ import argparse
 import ast
 import hashlib
 import json
-import re
 import shutil
 import subprocess
 import sys
@@ -157,9 +156,8 @@ def main() -> int:
         git("clone", "--quiet", "--no-checkout", args.source, str(relay))
         git("checkout", "--quiet", args.commit, cwd=relay)
         commit = git("rev-parse", "HEAD", cwd=relay).strip()
-        version = git("describe", "--tags", "--always", cwd=relay).strip()
-        if m := re.fullmatch(r"(.+)-(\d+)-g([0-9a-f]+)", version):
-            version = f"{m[1]}+{m[2]} ({m[3]})"
+        describe = git("describe", "--tags", "--always", "--match=[0-9]*", cwd=relay)
+        version = describe.strip()
         copy_vendor(relay, out)
         shutil.copytree(relay / "chatmaild", chatmaild)
         write_pins(relay, commit, version, out)
