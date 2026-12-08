@@ -1,4 +1,27 @@
 
+## [0.7.0] - 2026-12-08, chatmail/relay 1.14.0
+
+### CI
+
+- use released cmlxc and its incus action.
+- upload local PR artifacts to github.
+- use bb33's artifact store to pass built installers between jobs.
+
+### Features / Changes
+
+- add postqueue, postsuper, postcat and mailq commands.
+- a new "cmrelay --version" now prints own and chatmail/relay version.
+- name the commit of a dev build in its version.
+
+### Miscellaneous Tasks
+
+- various cleanups for release process and docs.
+- one line and indirection less.
+- bump version.
+- update to chatmail/relay 824b5ec44400bea2b49b49ee1ae4613ba585dcab.
+- update to relay 1.14.0 (e53a1b0af24efc227c7c9eccf9fd34c148713141).
+
+
 ## [0.6.0] - 2026-11-23
 
 ### Features / Changes
