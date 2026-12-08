@@ -34,6 +34,15 @@ def test_a_refusal_is_one_message_and_exit_one(monkeypatch, capsys, tmp_path):
     assert "error: nothing doing" in capsys.readouterr().out
 
 
+def test_version_needs_no_root(bundle, monkeypatch, capsys):
+    monkeypatch.setenv("CMRELAY_CLOSURE", str(bundle.closure))
+    monkeypatch.setenv("CMRELAY_STAGE", str(bundle.prefix))
+    monkeypatch.setattr(cli.os, "geteuid", lambda: 1000)
+    assert cli.main(["--version"]) == 0
+    relay = bundle.pins["RELAY_VERSION"]
+    assert capsys.readouterr().out == f"cmrelay 1.0, chatmail/relay {relay}\n"
+
+
 def test_uninstall_removes_only_its_own(fake_root, bundle, out, monkeypatch, systemctl):
     monkeypatch.setattr(systemd, "tmpfiles_create", lambda: None)
     link, theirs, script = (paths.LOCAL_BIN / n for n in ("cmrelay", "x", "y"))

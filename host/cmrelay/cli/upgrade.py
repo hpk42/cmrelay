@@ -116,7 +116,7 @@ def announce(out, bundle, new, signer) -> None:
     out.print("")
     out.print(f"  installed   {bundle.manifest['version']}")
     out.print(f"  candidate   {new.manifest['version']}")
-    out.print(f"  chatmail/relay {bundle.relay_commit[:12]} -> {new.relay_commit[:12]}")
+    out.print(f"  chatmail/relay {bundle.relay_version} -> {new.relay_version}")
     out.print(f"  signed by   {signer}")
     files = (p for p in new.prefix.rglob("*") if p.is_file() and not p.is_symlink())
     out.print(f"  unpacked    {sum(p.stat().st_size for p in files) >> 20} MiB")

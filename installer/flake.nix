@@ -83,7 +83,10 @@
 
           pythonEnv = pkgs.python3.withPackages (_: pythonDeps);
 
-          version = lib.fileContents ../host/VERSION;
+          # a dev build names its commit, like 0.6.1.dev0+g04316e2
+          base = lib.fileContents ../host/VERSION;
+          rev = self.shortRev or self.dirtyShortRev or "unknown";
+          version = if lib.hasInfix ".dev" base then "${base}+g${rev}" else base;
 
           closure = pkgs.callPackage ./nix/closure.nix {
             inherit
