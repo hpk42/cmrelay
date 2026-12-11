@@ -152,6 +152,7 @@ jobs:
       - uses: chatmail/cmlxc/.github/actions/incus@v0.18.0
 
       - uses: astral-sh/setup-uv@v9.0.0
+        if: runner.environment == 'github-hosted'
 
       - name: Install cmlxc
         run: |
