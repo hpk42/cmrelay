@@ -22,6 +22,7 @@ jobs:
     runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-latest' }}
     env:
       RUFF_VERSION: "0.16.0"
+      UV_PYTHON: "3.12"
     steps:
       - uses: actions/checkout@v7
         with:
@@ -29,9 +30,9 @@ jobs:
           # the manual names the newest release's installers by its tag (doc/conf.py)
           fetch-depth: 0
 
+      # self-hosted runner images carry uv
       - uses: astral-sh/setup-uv@v9.0.0
-        with:
-          python-version: "3.12"
+        if: runner.environment == 'github-hosted'
 
       - name: Ruff lint
         run: uvx "ruff@$RUFF_VERSION" check .
