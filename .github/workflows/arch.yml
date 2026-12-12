@@ -16,7 +16,7 @@ jobs:
   # native runners: no cross-building
   build:
     name: nix build
-    # with bb33's nix cache x86_64 builds next to nothing, so a regular slot does
+    # with merl1's nix cache x86_64 builds next to nothing, so a regular slot does
     runs-on: ${{ inputs.arch == 'aarch64' && (vars.LINUX_RUNNER_ARM || 'ubuntu-24.04-arm') || vars.LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
@@ -25,15 +25,15 @@ jobs:
     outputs:
       NIX_CACHE: ${{ steps.cache.outputs.NIX_CACHE }}
       NIX_CACHE_KEYS: ${{ steps.cache.outputs.NIX_CACHE_KEYS }}
-      PAYLOAD_SHA256: ${{ steps.bb33.outputs.PAYLOAD_SHA256 }}
-      FAILING_SHA256: ${{ steps.bb33.outputs.FAILING_SHA256 }}
+      PAYLOAD_SHA256: ${{ steps.merl1.outputs.PAYLOAD_SHA256 }}
+      FAILING_SHA256: ${{ steps.merl1.outputs.FAILING_SHA256 }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      # bb33's nix cache on bb33's own runners only, releases included.
-      - name: Pick bb33's nix cache
+      # merl1's nix cache on merl1's own runners only, releases included.
+      - name: Pick merl1's nix cache
         id: cache
         if: runner.environment == 'self-hosted' && vars.NIX_CACHE
         env:
@@ -52,7 +52,7 @@ jobs:
             ${{ env.NIX_CACHE && format('extra-trusted-public-keys = {0}', env.NIX_CACHE_KEYS) || '' }}
             ${{ env.NIX_CACHE && 'connect-timeout = 5' || '' }}
 
-      # The key covers the inputs of the expensive builds; with bb33's nix cache, unneeded.
+      # The key covers the inputs of the expensive builds; with merl1's nix cache, unneeded.
       - uses: nix-community/cache-nix-action@v7
         if: ${{ !env.NIX_CACHE }}
         with:
@@ -81,8 +81,8 @@ jobs:
       - name: Run the tests on the shipped Python
         run: nix flake check --print-build-logs ./installer
 
-      - name: Put the installers into bb33's artifact store
-        id: bb33
+      - name: Put the installers into merl1's artifact store
+        id: merl1
         if: env.NIX_CACHE
         continue-on-error: true
         run: |

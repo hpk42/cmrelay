@@ -10,7 +10,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Fetch the installers from bb33's artifact store
+    - name: Fetch the installers from merl1's artifact store
       id: fetch
       if: inputs.nix-cache && inputs.payload-sha256 && (inputs.failing != 'true' || inputs.failing-sha256)
       continue-on-error: true
@@ -24,9 +24,9 @@ runs:
           curl -fsS --retry 2 --create-dirs -o "$2" "$STORE/$1"
           echo "$1  $2" | sha256sum -c
         }
-        get "$PAYLOAD" artifact/cmrelay-bb33.run
+        get "$PAYLOAD" artifact/cmrelay-merl1.run
         if [ -n "$FAILING" ]; then get "$FAILING" failing/failing.run; fi
-    # Failing that, the installer builds from bb33's nix cache, faster than it downloads.
+    # Failing that, the installer builds from merl1's nix cache, faster than it downloads.
     - uses: cachix/install-nix-action@v31
       if: inputs.nix-cache && steps.fetch.outcome != 'success'
       with:
@@ -35,7 +35,7 @@ runs:
           extra-substituters = ${{ inputs.nix-cache }}
           extra-trusted-public-keys = ${{ inputs.nix-cache-keys }}
           connect-timeout = 5
-    - name: Build the installer from bb33's nix cache
+    - name: Build the installer from merl1's nix cache
       if: inputs.nix-cache && steps.fetch.outcome != 'success'
       shell: bash
       env:

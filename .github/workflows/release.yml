@@ -1,4 +1,4 @@
-# A v* tag runs all of CI, signs on bb33 the installers it built for both architectures,
+# A v* tag runs all of CI, signs on merl1 the installers it built for both architectures,
 # runs each signed one on its own architecture, and publishes them.
 
 name: Release
@@ -37,12 +37,12 @@ jobs:
       # the build job's cache-nix-action drops superseded caches
       actions: write
 
-  # bb33 hands this job the private release key, which only bb33 holds, and only in a run of
-  # this workflow that a v* tag started (bb33's README, Release signing). It runs no action
-  # but GitHub's own, so that nothing else in the job sees the key.
+  # merl1 hands this job the private release key, which only merl1 holds, and only in a run of
+  # this workflow that a v* tag started. It runs no action but GitHub's own,
+  # so that nothing else in the job sees the key.
   sign:
     needs: ci
-    runs-on: bb33-sign
+    runs-on: merl1-sign
     steps:
       - uses: actions/checkout@v7
         with:
@@ -55,10 +55,10 @@ jobs:
 
       - name: Sign the installers CI built and tested
         run: |
-          key=/run/bb33-sign/release.key
+          key=/run/merl1-sign/release.key
           for _ in $(seq 60); do [ -s "$key" ] && break; sleep 1; done
           if [ ! -s "$key" ]; then
-            echo "::error::bb33 handed over no release key"
+            echo "::error::merl1 handed over no release key"
             exit 1
           fi
           mkdir signed

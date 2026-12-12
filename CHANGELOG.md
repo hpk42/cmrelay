@@ -5,7 +5,7 @@
 
 - use released cmlxc and its incus action.
 - upload local PR artifacts to github.
-- use bb33's artifact store to pass built installers between jobs.
+- use merl1's artifact store to pass built installers between jobs.
 
 ### Features / Changes
 

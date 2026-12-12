@@ -72,9 +72,9 @@ Nothing is configured or started until `cmrelay init` and `cmrelay deploy`.
 ## Releases and their signature
 
 On a `v*` tag, `.github/workflows/release.yml` runs all of CI,
-then signs the installers that CI built on bb33, runs and verifies them, and publishes them.
-Its job `sign` runs on a bb33 runner labelled `bb33-sign`, which gets the private key
-only in a run of this workflow that a `v*` tag started (bb33's README, "Release signing").
+then signs the installers that CI built on merl1, runs and verifies them, and publishes them.
+Its job `sign` runs on a merl1 runner labelled `merl1-sign`, which gets the private key
+only in a run of this workflow that a `v*` tag started.
 
 Between releases `host/VERSION` on main names the next version with `.dev0`, such as `0.5.1.dev0`,
 so that `cmrelay upgrade FILE` takes a build of main as newer than the release before it.
@@ -84,7 +84,7 @@ chatmail/workflows' make_new_release.py writes the tag's version there in the re
 |------------------|------------------------------------------------------------------------------------|
 | signature        | the last line of the installer file, exactly 101 bytes                             |
 | its content      | `cmrelay-sig `, the base64 of a raw Ed25519 signature and a newline                |
-| signing key      | a file on bb33, never on GitHub and never in the repository                        |
+| signing key      | a file on the signing host, never on GitHub and never in the repository            |
 | verification key | `release-key.pem` in the repository and in every installed cmrelay                 |
 
 `scripts/verify-cmrelay-signature`, which the manual shows in full, carries a copy of the verification key;
